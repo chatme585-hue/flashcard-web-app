@@ -1,52 +1,135 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flashcard App</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Study and create flashcards to improve your learning.">
+
+  <title>Flashcard App</title>
+
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    <header>
-  <h1>Flashcards</h1>
-</header>
-<nav aria-label="Main">
-    <ul class="nav navbar-nav">
-        <li><a href="#study">Study</a>
-                    </li>
-                    <li><a href="#decks">Decks</a>
-                    </li>
-                    <li><a href="#add-card">Add card</a>
-                    </li>
+
+  <header>
+    <h1>Flashcards</h1>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#study">Study</a></li>
+      <li><a href="#decks">Decks</a></li>
+      <li><a href="#add-card">Add card</a></li>
     </ul>
-</nav>
-<main>
-    <section aria-labelledby="study-heading">
-        <h2 id="study-heading">
-            Study
-        </h2>
-        <article>
-            for the flashcard
-        </article>
-        <p>
-            for the question
-        </p>
+  </nav>
+
+  <main>
+
+    <!-- Study Section -->
+    <section id="study" aria-labelledby="study-heading">
+
+      <h2 id="study-heading">Study</h2>
+
+      <article class="card" aria-labelledby="question-heading">
+
+        <h3 id="question-heading">Question</h3>
+
+        <p>What is HTML?</p>
+
+        <div id="answer" hidden>
+          <h3>Answer</h3>
+          <p>HTML stands for HyperText Markup Language.</p>
+        </div>
+
+        <button
+          type="button"
+          id="show-answer"
+          aria-expanded="false"
+          aria-controls="answer">
+          Show answer
+        </button>
+
+      </article>
+
+      <!-- Study Progress -->
+      <div class="progress-container">
+
+        <label for="study-progress">
+          Study progress
+        </label>
+
+        <progress
+          id="study-progress"
+          value="3"
+          max="10">
+          3 of 10
+        </progress>
+
+        <p>3 of 10 cards completed</p>
+
+      </div>
+
     </section>
-    <button type="button">Show answer</button>
-    <progress value="3" max="10">3 of 10
-        <label for="progress indicator value">Progress indicator value</label>
-    </progress>
-    <form>
-        <label for="question">Question:</label><br>
-  <input type="text" id="question" name="question"><br>
-  <label for="answer">Answer:</label><br>
-  <input type="text" id="answer" name="answer">
-    </form>
-    <button type="submit">Add card</button>
-</main>
- <script src="app.js"></script> 
- <footer>
-    Copyright &copy; 2026
- </footer>  
+
+    <!-- Decks Section -->
+    <section id="decks" aria-labelledby="decks-heading">
+
+      <h2 id="decks-heading">My Decks</h2>
+
+      <article class="card">
+        <h3>General Knowledge</h3>
+        <p>10 flashcards</p>
+      </article>
+
+    </section>
+
+    <!-- Add Card Section -->
+    <section id="add-card" aria-labelledby="add-heading">
+
+      <h2 id="add-heading">Add a Flashcard</h2>
+
+      <form id="flashcard-form">
+
+        <div class="form-group">
+          <label for="question">Question:</label>
+
+          <input
+            type="text"
+            id="question"
+            name="question"
+            placeholder="Enter your question"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="new-answer">Answer:</label>
+
+          <input
+            type="text"
+            id="new-answer"
+            name="answer"
+            placeholder="Enter your answer"
+            required>
+        </div>
+
+        <button type="submit">Add card</button>
+
+      </form>
+
+      <p id="form-status" role="status" aria-live="polite"></p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Copyright &copy; 2026</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+
 </body>
 </html>
