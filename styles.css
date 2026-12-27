@@ -1,0 +1,331 @@
+
+/* =================================
+   1. Design Variables
+================================= */
+
+:root {
+  /* Colors */
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-light: #DBEAFE;
+
+  --color-white: #FFFFFF;
+  --color-background: #F9FAFB;
+  --color-light-gray: #F3F4F6;
+  --color-border: #D1D5DB;
+
+  --color-dark-gray: #374151;
+  --color-text: #111827;
+
+  --color-success: #22C55E;
+  --color-error: #EF4444;
+
+  /* Typography */
+  --font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  /* Borders */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+
+/* =================================
+   2. Global Styles
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+}
+
+
+/* =================================
+   3. Header
+================================= */
+
+header {
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--space-3) var(--space-4);
+}
+
+header h1 {
+  margin: 0;
+}
+
+
+/* =================================
+   4. Navigation
+================================= */
+
+nav {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3);
+}
+
+nav a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+
+/* =================================
+   5. Main Layout
+================================= */
+
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: var(--space-3);
+}
+
+section {
+  min-width: 0;
+}
+
+section h2 {
+  margin-top: 0;
+}
+
+
+/* =================================
+   6. Flashcard Component
+================================= */
+
+.card {
+  background: var(--color-white);
+  padding: var(--space-4);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.05);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p {
+  font-size: 1.1rem;
+}
+
+
+/* =================================
+   7. Buttons
+================================= */
+
+button {
+  background: var(--color-primary);
+  color: var(--color-white);
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  padding: var(--space-2) var(--space-3);
+
+  font: inherit;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background: var(--color-primary-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  background: var(--color-dark-gray);
+  cursor: not-allowed;
+}
+
+
+/* =================================
+   8. Progress Indicator
+================================= */
+
+.progress-container {
+  margin-top: var(--space-4);
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+
+  margin-top: var(--space-2);
+
+  accent-color: var(--color-primary);
+}
+
+
+/* =================================
+   9. Forms
+================================= */
+
+form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.form-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+label {
+  font-weight: 600;
+}
+
+input[type="text"] {
+  width: 100%;
+  min-height: 44px;
+
+  padding: var(--space-2);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+
+  font: inherit;
+  background: var(--color-white);
+  color: var(--color-text);
+}
+
+input[type="text"]::placeholder {
+  color: var(--color-dark-gray);
+}
+
+
+/* =================================
+   10. Accessibility
+================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* =================================
+   11. Footer
+================================= */
+
+footer {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+
+  text-align: center;
+
+  color: var(--color-dark-gray);
+  background: var(--color-light-gray);
+}
+
+
+/* =================================
+   12. Tablet and Desktop
+================================= */
+
+@media (min-width: 768px) {
+
+  main {
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+
+  #study {
+    grid-column: 1;
+  }
+
+  #decks {
+    grid-column: 2;
+  }
+
+  #add-card {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+/* =================================
+   13. Reduced Motion
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  button {
+    transition: none;
+  }
+
+}
