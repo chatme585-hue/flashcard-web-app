@@ -1,19 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="description" content="Study and create flashcards to improve your learning.">
-
   <title>Flashcard App</title>
-
   <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
   <header>
     <h1>Flashcards</h1>
   </header>
@@ -27,75 +21,46 @@
   </nav>
 
   <main>
-
     <!-- Study Section -->
     <section id="study" aria-labelledby="study-heading">
-
       <h2 id="study-heading">Study</h2>
 
       <article class="card" aria-labelledby="question-heading">
-
         <h3 id="question-heading">Question</h3>
+        <p id="card-text">What is HTML?</p>
 
-        <p>What is HTML?</p>
-
-        <div id="answer" hidden>
-          <h3>Answer</h3>
-          <p>HTML stands for HyperText Markup Language.</p>
+        <div class="card-controls">
+          <button type="button" id="flip-btn">Flip</button>
+          <button type="button" id="prev-btn">Previous</button>
+          <button type="button" id="next-btn">Next</button>
+          <button type="button" id="shuffle-btn">Shuffle</button>
+          <button type="button" id="reset-btn">Reset</button>
         </div>
-
-        <button
-          type="button"
-          id="show-answer"
-          aria-expanded="false"
-          aria-controls="answer">
-          Show answer
-        </button>
-
       </article>
 
       <!-- Study Progress -->
       <div class="progress-container">
-
-        <label for="study-progress">
-          Study progress
-        </label>
-
-        <progress
-          id="study-progress"
-          value="3"
-          max="10">
-          3 of 10
-        </progress>
-
-        <p>3 of 10 cards completed</p>
-
+        <label for="progress-bar">Study progress</label>
+        <progress id="progress-bar" value="0" max="1"></progress>
+        <p id="progress-text" aria-live="polite"></p>
       </div>
-
     </section>
 
     <!-- Decks Section -->
     <section id="decks" aria-labelledby="decks-heading">
-
       <h2 id="decks-heading">My Decks</h2>
-
       <article class="card">
         <h3>General Knowledge</h3>
         <p>10 flashcards</p>
       </article>
-
     </section>
 
     <!-- Add Card Section -->
     <section id="add-card" aria-labelledby="add-heading">
-
       <h2 id="add-heading">Add a Flashcard</h2>
-
       <form id="flashcard-form">
-
         <div class="form-group">
           <label for="question">Question:</label>
-
           <input
             type="text"
             id="question"
@@ -106,7 +71,6 @@
 
         <div class="form-group">
           <label for="new-answer">Answer:</label>
-
           <input
             type="text"
             id="new-answer"
@@ -116,20 +80,15 @@
         </div>
 
         <button type="submit">Add card</button>
-
       </form>
-
       <p id="form-status" role="status" aria-live="polite"></p>
-
     </section>
-
   </main>
 
   <footer>
     <p>Copyright &copy; 2026</p>
   </footer>
 
-  <script src="app.js" defer></script>
-
+  <script type="module" src="app.js" defer></script>
 </body>
 </html>
