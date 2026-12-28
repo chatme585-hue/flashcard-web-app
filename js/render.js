@@ -24,4 +24,6 @@ export function render() {
   $("flip-btn").disabled = total === 0;
   $("shuffle-btn").disabled = total < 2;
   $("reset-btn").disabled = total === 0;
+  $("edit-btn").disabled = total === 0;
+  $("delete-btn").disabled = total === 0;
 }

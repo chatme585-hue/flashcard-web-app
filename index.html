@@ -31,6 +31,8 @@
 
         <div class="card-controls">
           <button type="button" id="flip-btn">Flip</button>
+          <button type="button" id="edit-btn">Edit</button>
+          <button type="button" id="delete-btn">Delete</button>
           <button type="button" id="prev-btn">Previous</button>
           <button type="button" id="next-btn">Next</button>
           <button type="button" id="shuffle-btn">Shuffle</button>
@@ -58,28 +60,43 @@
     <!-- Add Card Section -->
     <section id="add-card" aria-labelledby="add-heading">
       <h2 id="add-heading">Add a Flashcard</h2>
-      <form id="flashcard-form">
+      <form id="card-form" novalidate>
+        <input type="hidden" id="card-id">
+
         <div class="form-group">
           <label for="question">Question:</label>
-          <input
-            type="text"
+          <textarea
             id="question"
             name="question"
             placeholder="Enter your question"
-            required>
+            maxlength="200"
+            required></textarea>
+          <p class="error" id="question-error" role="alert"></p>
         </div>
 
         <div class="form-group">
-          <label for="new-answer">Answer:</label>
-          <input
-            type="text"
-            id="new-answer"
+          <label for="answer">Answer:</label>
+          <textarea
+            id="answer"
             name="answer"
             placeholder="Enter your answer"
-            required>
+            maxlength="200"
+            required></textarea>
+          <p class="error" id="answer-error" role="alert"></p>
         </div>
 
-        <button type="submit">Add card</button>
+        <div class="form-group">
+          <label for="category">Category:</label>
+          <input
+            type="text"
+            id="category"
+            name="category"
+            placeholder="Enter a category"
+            maxlength="30">
+          <p class="error" id="category-error" role="alert"></p>
+        </div>
+
+        <button type="submit" id="save-btn">Save card</button>
       </form>
       <p id="form-status" role="status" aria-live="polite"></p>
     </section>
