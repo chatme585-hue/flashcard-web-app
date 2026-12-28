@@ -1,10 +1,15 @@
 import { validateCard } from "./js/validation.js";
 import { state, createCard } from "./js/state.js";
 import { render } from "./js/render.js";
+import { loadState, saveState } from "./js/storage.js";
 
-state.cards.push(createCard({ question: "What does HTML stand for?", answer: "HyperText Markup Language" }));
-state.cards.push(createCard({ question: "What does CSS stand for?", answer: "Cascading Style Sheets" }));
-state.cards.push(createCard({ question: "What does JS stand for?", answer: "JavaScript" }));
+const saved = loadState();
+if (saved) {
+  state.cards = saved.cards;
+  state.currentIndex = saved.currentIndex;
+} else {
+  state.cards.push(createCard({ question: "What does HTML stand for?", answer: "HyperText Markup Language" }));
+}
 render();
 
 const $ = (id) => document.getElementById(id);
@@ -46,7 +51,6 @@ $("reset-btn").addEventListener("click", () => {
   state.isFlipped = false;
   render();
 });
-
 
 const form = $("card-form");
 
@@ -90,7 +94,6 @@ form.addEventListener("submit", (event) => {
   $("card-id").value = "";
   render();
 });
-
 
 $("edit-btn").addEventListener("click", () => {
   const card = state.cards[state.currentIndex];

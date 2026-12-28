@@ -1,4 +1,5 @@
 import { state } from "./state.js";
+import { saveState } from "./storage.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -26,4 +27,5 @@ export function render() {
   $("reset-btn").disabled = total === 0;
   $("edit-btn").disabled = total === 0;
   $("delete-btn").disabled = total === 0;
+  saveState(state);
 }
