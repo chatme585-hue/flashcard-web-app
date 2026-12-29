@@ -100,6 +100,28 @@
       </form>
       <p id="form-status" role="status" aria-live="polite"></p>
     </section>
+    <section aria-labelledby="import-heading">
+  <h2 id="import-heading">Import questions</h2>
+  <form id="import-form" novalidate>
+    <label for="import-category">Category</label>
+    <select id="import-category">
+      <option value="">Any category</option>
+      <option value="9">General Knowledge</option>
+      <option value="17">Science &amp; Nature</option>
+      <option value="23">History</option>
+    </select>
+
+    <label for="import-amount">Number of questions (1–20)</label>
+    <input id="import-amount" type="number" min="1" max="20" value="5">
+    <p class="error" id="import-amount-error" role="alert"></p>
+
+    <button type="submit" id="import-btn">Import</button>
+  </form>
+  <p id="import-status" role="status" aria-live="polite"></p>
+  <button type="button" id="retry-btn" hidden>Retry</button>
+  <button type="button" id="cancel-btn" hidden>Cancel</button>
+</section>
+
   </main>
 
   <footer>
