@@ -1,8 +1,6 @@
-
 /* =================================
    1. Design Variables
 ================================= */
-
 :root {
   /* Colors */
   --color-primary: #2563EB;
@@ -42,11 +40,9 @@
   --radius-lg: 12px;
 }
 
-
 /* =================================
    2. Global Styles
 ================================= */
-
 * {
   box-sizing: border-box;
 }
@@ -63,9 +59,7 @@ body {
   line-height: 1.6;
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   line-height: 1.2;
 }
 
@@ -73,11 +67,9 @@ img {
   max-width: 100%;
 }
 
-
 /* =================================
    3. Header
 ================================= */
-
 header {
   background: var(--color-primary);
   color: var(--color-white);
@@ -88,11 +80,9 @@ header h1 {
   margin: 0;
 }
 
-
 /* =================================
    4. Navigation
 ================================= */
-
 nav {
   background: var(--color-white);
   border-bottom: 1px solid var(--color-border);
@@ -117,11 +107,9 @@ nav a:hover {
   text-decoration: underline;
 }
 
-
 /* =================================
    5. Main Layout
 ================================= */
-
 main {
   display: grid;
   grid-template-columns: 1fr;
@@ -142,11 +130,9 @@ section h2 {
   margin-top: 0;
 }
 
-
 /* =================================
    6. Flashcard Component
 ================================= */
-
 .card {
   background: var(--color-white);
   padding: var(--space-4);
@@ -165,11 +151,9 @@ section h2 {
   font-size: 1.1rem;
 }
 
-
 /* =================================
    7. Buttons
 ================================= */
-
 button {
   background: var(--color-primary);
   color: var(--color-white);
@@ -199,11 +183,9 @@ button:disabled {
   cursor: not-allowed;
 }
 
-
 /* =================================
    8. Progress Indicator
 ================================= */
-
 .progress-container {
   margin-top: var(--space-4);
 }
@@ -218,11 +200,9 @@ progress {
   accent-color: var(--color-primary);
 }
 
-
 /* =================================
    9. Forms
 ================================= */
-
 form {
   display: grid;
   gap: var(--space-3);
@@ -255,14 +235,40 @@ input[type="text"]::placeholder {
   color: var(--color-dark-gray);
 }
 
+/* =================================
+   9b. Status Line / Import Status
+================================= */
+#import-status,
+#form-status {
+  padding: var(--space-3);
+  margin-top: var(--space-3);
+
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+
+  background: var(--color-primary-light);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+#import-status:empty {
+  display: none;
+}
+
+#form-status:empty {
+  display: none;
+}
 
 /* =================================
    10. Accessibility
 ================================= */
-
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+#retry-btn:focus-visible,
+#cancel-btn:focus-visible,
+.retry-btn:focus-visible,
+.cancel-btn:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
@@ -271,11 +277,9 @@ input:focus-visible {
   display: none !important;
 }
 
-
 /* =================================
    11. Footer
 ================================= */
-
 footer {
   margin-top: var(--space-5);
   padding: var(--space-4);
@@ -286,13 +290,10 @@ footer {
   background: var(--color-light-gray);
 }
 
-
 /* =================================
    12. Tablet and Desktop
 ================================= */
-
 @media (min-width: 768px) {
-
   main {
     grid-template-columns: 2fr 1fr;
     gap: var(--space-5);
@@ -310,16 +311,12 @@ footer {
   #add-card {
     grid-column: 1 / -1;
   }
-
 }
-
 
 /* =================================
    13. Reduced Motion
 ================================= */
-
 @media (prefers-reduced-motion: reduce) {
-
   html {
     scroll-behavior: auto;
   }
@@ -327,5 +324,4 @@ footer {
   button {
     transition: none;
   }
-
 }

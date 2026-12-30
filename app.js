@@ -1,3 +1,4 @@
+import { fetchQuestions, ApiError } from "./js/api.js";
 import { validateCard } from "./js/validation.js";
 import { state, createCard } from "./js/state.js";
 import { render } from "./js/render.js";
@@ -112,4 +113,79 @@ $("delete-btn").addEventListener("click", () => {
   state.currentIndex = Math.min(state.currentIndex, Math.max(state.cards.length - 1, 0));
   state.isFlipped = false;
   render();
+});
+
+let currentController = null;
+let lastRequest = null;
+
+function setStatus(message) {
+  $("import-status").textContent = message;
+}
+
+function setBusy(busy) {
+  $("import-btn").disabled = busy;
+  $("cancel-btn").hidden = !busy;
+  $("import-form").setAttribute("aria-busy", String(busy));
+}
+
+async function runImport(request) {
+  if (currentController) currentController.abort();
+  currentController = new AbortController();
+  const myController = currentController;
+  lastRequest = request;
+
+  $("retry-btn").hidden = true;
+  setBusy(true);
+  setStatus("Loading questions…");
+
+  try {
+    const items = await fetchQuestions({ ...request, signal: myController.signal });
+    if (myController !== currentController) return;
+
+    const existing = new Set(state.cards.map((c) => `${c.question}|${c.answer}`));
+    let added = 0;
+    for (const item of items) {
+      const key = `${item.question}|${item.answer}`;
+      if (existing.has(key)) continue;
+      state.cards.push(createCard(item));
+      existing.add(key);
+      added += 1;
+    }
+    state.isFlipped = false;
+    render();
+    setStatus(added === 0 ? "Those questions were already in your deck." : `Imported ${added} new card${added === 1 ? "" : "s"}.`);
+  } catch (err) {
+    if (myController !== currentController) return;
+    if (err instanceof ApiError && err.kind === "cancelled") {
+      setStatus("Import cancelled.");
+    } else {
+      setStatus(err instanceof ApiError ? err.message : "Something went wrong.");
+      $("retry-btn").hidden = err.kind === "empty" || err.kind === "invalid";
+    }
+  } finally {
+    if (myController === currentController) {
+      setBusy(false);
+      currentController = null;
+    }
+  }
+}
+
+$("import-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const amount = Number($("import-amount").value);
+  if (!Number.isInteger(amount) || amount < 1 || amount > 20) {
+    $("import-amount-error").textContent = "Enter a whole number from 1 to 20.";
+    $("import-amount").focus();
+    return;
+  }
+  $("import-amount-error").textContent = "";
+  runImport({ amount, category: $("import-category").value });
+});
+
+$("retry-btn").addEventListener("click", () => {
+  if (lastRequest) runImport(lastRequest);
+});
+
+$("cancel-btn").addEventListener("click", () => {
+  if (currentController) currentController.abort();
 });
